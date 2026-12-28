@@ -1,1 +1,52 @@
+<!DOCTYPE html> <!-- Indica ao navegador que este documento usa HTML5 -->
+<html lang="pt-BR"> <!-- Define o idioma principal da página -->
+<head>
+  <meta charset="UTF-8"> <!-- Garante suporte a acentos e caracteres especiais -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta o layout ao ecrã do telemóvel -->
+  <meta name="theme-color" content="#0f766e"> <!-- Define a cor da barra do sistema no Android (PWA) -->
+
+  <title>Lista Inteligente</title> <!-- Título exibido no separador ou instalador -->
+
+  <link rel="stylesheet" href="style.css"> <!-- Liga a folha de estilos (CSS) -->
+  <link rel="manifest" href="manifest.json"> <!-- Liga o manifesto do PWA para instalação e modo app -->
+</head>
+<body> <!-- Início do conteúdo visível da aplicação -->
+  <header class="topo"> <!-- Cabeçalho fixo no topo durante a rolagem -->
+    <h1>Lista Inteligente</h1> <!-- Nome principal da aplicação -->
+
+    <div class="resumo"> <!-- Área de resumo financeiro -->
+      <div>
+        <span>No carrinho:</span> <!-- Rótulo do subtotal marcado -->
+        <strong id="totalCarrinho">R$ 0,00</strong> <!-- Atualizado dinamicamente pelo app.js -->
+      </div>
+      <div>
+        <span>Total geral:</span> <!-- Rótulo do valor total da lista -->
+        <strong id="totalGeral">R$ 0,00</strong> <!-- Atualizado dinamicamente pelo app.js -->
+      </div>
+    </div>
+  </header>
+
+  <main class="container"> <!-- Conteúdo principal centrado e limitado em largura -->
+    <form id="formItem" class="form-item"> <!-- Formulário de adição rápida de produtos -->
+      <input type="text" id="nomeItem" placeholder="Ex.: Arroz 5kg" required> <!-- Nome obrigatório do item -->
+      <input type="number" id="qtdItem" value="1" min="1" placeholder="Qtd"> <!-- Quantidade inicial -->
+      <input type="number" id="precoItem" step="0.01" min="0" placeholder="R$ unit."> <!-- Preço unitário opcional -->
+      <button type="submit">Adicionar</button> <!-- Submete o item para o app.js -->
+    </form>
+
+    <ul id="listaItens" class="lista-itens"></ul> <!-- Contentor onde o app.js renderiza cada produto -->
+  </main>
+
+  <script src="app.js"></script> <!-- Carrega a lógica da lista e o histórico de preços -->
+    <script>
+    // Registra o Service Worker apenas em navegadores compatíveis (requer HTTPS ou localhost)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+
+</body>
+</html>
 
