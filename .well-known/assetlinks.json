@@ -1,1 +1,9 @@
-
+[{
+      "relation": ["delegate_permission/common.han
+dle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.leandrotgs.twa",
+        "sha256_cert_fingerprints": ["37:B6:A0:C2:CE:EE:28:63:34:4E:CB:28:C7:D1:81:5C:60:3A:6C:8E:51:3E:F5:C3:84:AD:B6:CC:33:E9:8E:10"]
+      }
+    }]
